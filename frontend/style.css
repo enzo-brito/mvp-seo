@@ -1,0 +1,392 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800;900&display=swap');
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+    --secondary-gradient: linear-gradient(135deg, #f7971e 0%, #ffd200 100%);
+    --background-dark: #1a202c;
+    --background-light: #edf2f7;
+    --card-background: #ffffff;
+    --text-dark: #1a202c;
+    --text-light: #4a5568;
+    --border-color: #e2e8f0;
+    --border-radius: 16px;
+    --shadow-soft: 0 15px 30px rgba(0, 0, 0, 0.1), 0 5px 15px rgba(0, 0, 0, 0.05);
+    --shadow-hover: 0 20px 40px rgba(0, 0, 0, 0.15), 0 8px 20px rgba(0, 0, 0, 0.08);
+
+    --score-bad: #ef4444; /* Vermelho */
+    --score-ok: #f97316; /* Laranja */
+    --score-good: #22c55e; /* Verde */
+}
+
+/* Base resets and font */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--background-dark); /* Fundo escuro */
+    color: var(--text-dark);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 2rem 1rem;
+    overflow-x: hidden;
+    position: relative; /* Para o background animado */
+    z-index: 1;
+}
+
+/* Background animado com gradiente */
+body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, #00c6ff, #0072ff, #92fe9d, #00c6ff);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    z-index: -1;
+    opacity: 0.6; /* Deixa um pouco transparente para não competir com o conteúdo */
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 700px; /* Um pouco mais largo para mais impacto */
+    width: 100%;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.95); /* Fundo translúcido para o card principal */
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    padding: 3rem; /* Mais padding */
+    backdrop-filter: blur(10px); /* Efeito de vidro fosco */
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 2; /* Garante que fique acima do background */
+    animation: slideInUp 0.8s ease-out forwards;
+}
+
+@keyframes slideInUp {
+    from { opacity: 0; transform: translateY(50px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+header h1 {
+    font-size: 3rem; /* Título maior */
+    font-weight: 900;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 0.75rem;
+    letter-spacing: -1px; /* Para um visual mais apertado */
+}
+
+header p {
+    color: var(--text-light);
+    font-size: 1.2rem;
+    margin-top: 0;
+    font-weight: 400;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.input-group {
+    display: flex;
+    margin-top: 3rem;
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+}
+
+#company-name-input {
+    flex-grow: 1;
+    border: none; /* Remove a borda padrão */
+    padding: 18px 20px;
+    font-size: 1.1rem;
+    border-radius: var(--border-radius) 0 0 var(--border-radius);
+    outline: none;
+    background: #f7fafc; /* Fundo mais claro para o input */
+    color: var(--text-dark);
+    transition: all 0.3s ease;
+}
+#company-name-input::placeholder {
+    color: var(--text-light);
+    opacity: 0.7;
+}
+#company-name-input:focus {
+    box-shadow: inset 0 0 0 3px var(--primary-color); /* Borda interna no focus */
+    background: #ffffff;
+}
+
+#analyze-btn {
+    border: none;
+    background: var(--primary-gradient); /* Gradiente no botão */
+    color: white;
+    padding: 18px 35px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 0 var(--border-radius) var(--border-radius) 0;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+#analyze-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+#analyze-btn:active {
+    transform: translateY(0);
+    box-shadow: none;
+}
+
+/* === PÁGINA DE RELATÓRIO === */
+
+.hidden { display: none !important; }
+
+/* Loader Animado */
+.loader-container {
+    margin-top: 4rem;
+    color: var(--text-light);
+    font-size: 1.2rem;
+    font-weight: 600;
+    animation: fadeIn 0.8s ease-out;
+}
+.spinner {
+    width: 60px; /* Loader maior */
+    height: 60px;
+    border: 6px solid rgba(255, 255, 255, 0.3); /* Transparente */
+    border-top-color: var(--primary-gradient); /* Gradiente no loader */
+    border-radius: 50%;
+    animation: spin 1s linear infinite, glow 1.5s ease-in-out infinite alternate;
+    margin: 0 auto 1.5rem auto;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+@keyframes glow {
+    from { box-shadow: 0 0 5px var(--primary-color); }
+    to { box-shadow: 0 0 20px var(--primary-color), 0 0 30px var(--primary-color); }
+}
+
+/* Card do Relatório */
+.report-container {
+    background: var(--card-background);
+    padding: 3rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-color);
+    animation: fadeInScale 0.8s ease-out forwards;
+    text-align: left; /* Alinha o conteúdo do relatório à esquerda */
+}
+
+@keyframes fadeInScale {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.report-container h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+    text-align: center; /* Título do relatório centralizado */
+}
+.report-container h2 span {
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+.score-card {
+    background: #f0f4f8; /* Fundo suave para o score */
+    border-radius: var(--border-radius);
+    padding: 2rem 1.5rem;
+    margin: 1.5rem 0 2.5rem 0;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.06); /* Efeito inset suave */
+    text-align: center;
+}
+.score-card p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--text-light);
+    font-weight: 600;
+}
+.score {
+    font-size: 5.5rem; /* Pontuação gigante */
+    font-weight: 900;
+    line-height: 1.1;
+    display: block;
+    margin-top: 0.5rem;
+    transition: color 0.5s ease;
+}
+.score-bad { color: var(--score-bad); }
+.score-ok { color: var(--score-ok); }
+.score-good { color: var(--score-good); }
+
+/* Grid de Detalhes */
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); /* Mais flexível */
+    gap: 2rem;
+    padding: 2rem 0;
+    border-top: 1px dashed var(--border-color); /* Linha tracejada */
+    border-bottom: 1px dashed var(--border-color);
+    margin-bottom: 2rem;
+}
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem; /* Mais espaçamento */
+    flex-direction: column; /* Ícone em cima do texto */
+    text-align: center;
+}
+.detail-item i {
+    font-size: 3rem; /* Ícones maiores */
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transition: transform 0.3s ease;
+}
+.detail-item:hover i {
+    transform: translateY(-5px) scale(1.1); /* Animação no hover */
+}
+.detail-item p { margin: 0; color: var(--text-light); font-size: 0.95rem; font-weight: 600; }
+.detail-item span { font-size: 1.6rem; font-weight: 800; display: block; margin-top: 0.2rem; }
+
+/* Cards de Concorrente e Alerta */
+.competitor-card, .alert-message {
+    background: #f0f4f8; /* Fundo mais claro */
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 1.5rem 2rem;
+    margin-top: 1.5rem;
+    text-align: left;
+    display: flex;
+    align-items: flex-start; /* Ícone no topo */
+    gap: 1.2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    transition: all 0.3s ease;
+}
+.competitor-card:hover, .alert-message:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.competitor-card i {
+    font-size: 2rem;
+    color: var(--secondary-color);
+    flex-shrink: 0; /* Impede o ícone de encolher */
+}
+.alert-message {
+    background: #fefcbf; /* Fundo amarelado para alerta */
+    border-color: #f7d24f;
+    color: #8c721c; /* Cor de texto mais escura para contraste */
+}
+.alert-message i {
+    font-size: 2rem;
+    color: #f9a826;
+    flex-shrink: 0;
+}
+.alert-message p { color: inherit; } /* Herdando a cor do alerta */
+
+/* Botões de Ação (CTA) */
+.cta-buttons {
+    margin-top: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+}
+.btn {
+    text-decoration: none;
+    color: white;
+    padding: 18px 25px;
+    border-radius: var(--border-radius);
+    font-weight: 700;
+    transition: transform 0.3s, box-shadow 0.3s, background 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: var(--shadow-soft);
+}
+.btn:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: var(--shadow-hover);
+}
+.btn:active {
+    transform: translateY(0) scale(1);
+    box-shadow: var(--shadow-soft);
+}
+
+.btn-primary { background: var(--score-good); } /* Verde chamativo */
+.btn-primary:hover { background: linear-gradient(135deg, #2575fc 0%, #6a11cb 100%); } /* Inverte gradiente ou muda */
+
+.btn-secondary { background: var(--secondary-gradient); } /* Laranja/Amarelo */
+.btn-secondary:hover { background: linear-gradient(135deg, #ffd200 0%, #f7971e 100%); }
+
+.error-message {
+    color: #be123c;
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-top: 2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.error-message i { font-size: 2rem; color: #ef4444; }
+
+
+/* Responsividade para Celulares */
+@media (max-width: 768px) {
+    body { padding: 1.5rem 0.5rem; align-items: flex-start; }
+    .container {
+        padding: 2rem 1.5rem;
+    }
+    header h1 { font-size: 2.2rem; }
+    header p { font-size: 1rem; }
+    .input-group { flex-direction: column; }
+    #company-name-input { border-radius: var(--border-radius); margin-bottom: 1rem; }
+    #company-name-input:focus { box-shadow: 0 0 0 3px var(--primary-color); }
+    #analyze-btn { border-radius: var(--border-radius); padding: 15px 25px; }
+
+    .report-container h2 { font-size: 1.5rem; }
+    .score { font-size: 4rem; }
+    .details-grid { grid-template-columns: 1fr; }
+    .detail-item { flex-direction: row; text-align: left; }
+    .detail-item i { font-size: 2.5rem; }
+    .detail-item span { font-size: 1.4rem; }
+    .competitor-card, .alert-message { font-size: 1rem; padding: 1.2rem 1.5rem; }
+    .competitor-card i, .alert-message i { font-size: 1.5rem; }
+    .btn { padding: 15px 20px; font-size: 1rem; }
+}
+
+@media (max-width: 480px) {
+    .container { padding: 1.5rem 1rem; }
+    header h1 { font-size: 1.8rem; }
+    header p { font-size: 0.9rem; }
+    .score { font-size: 3.5rem; }
+    .detail-item i { font-size: 2rem; }
+    .detail-item span { font-size: 1.2rem; }
+    .competitor-card p, .alert-message p { font-size: 0.9rem; }
+}

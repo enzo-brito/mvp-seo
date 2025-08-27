@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relatório - RankBolt</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>RankBolt ⚡</h1>
+        </header>
+        <main>
+            <div id="loader" class="loader-container">
+                <div class="spinner"></div>
+                <p>Analisando, aguarde...</p>
+            </div>
+
+            <div id="report-container" class="report-container hidden">
+                <h2>Relatório para <span id="report-company-name"></span></h2>
+
+                <div class="score-card">
+                    <p>Nota Geral da Presença Online</p>
+                    <span id="report-score" class="score">--</span>
+                </div>
+
+                <div class="details-grid">
+                    <div class="detail-item">
+                        <i class="ph ph-google-logo"></i>
+                        <div>
+                            <p>Posição no Google</p>
+                            <span id="report-position">--</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="ph ph-star"></i>
+                        <div>
+                            <p>Avaliações</p>
+                            <span id="report-rating">--</span>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <i class="ph ph-clock-counter-clockwise"></i>
+                        <div>
+                            <p>Última Postagem</p>
+                            <span id="report-last-post">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="competitor-card">
+                    <p><i class="ph ph-fire"></i> Concorrente direto: <strong id="competitor-name">--</strong> (<span
+                            id="competitor-position"></span>, nota <span id="competitor-score"></span>)</p>
+                </div>
+
+                <div class="alert-message">
+                    <p><i class="ph ph-warning-circle"></i> <span id="report-alert">--</span></p>
+                </div>
+
+                <div class="cta-buttons">
+                    <a href="#" id="whatsapp-btn" class="btn btn-primary" target="_blank">
+                        <i class="ph ph-whatsapp-logo"></i> Quero melhorar meu posicionamento
+                    </a>
+                    <a href="#" id="subscribe-btn" class="btn btn-secondary">
+                        <i class="ph ph-rocket-launch"></i> Quero assinar e ter relatórios automáticos
+                    </a>
+                </div>
+            </div>
+
+            <div id="error-container" class="error-message hidden">
+                <p><i class="ph ph-x-circle"></i> Opa! Não foi possível gerar o relatório. Verifique se o backend está
+                    rodando ou tente novamente.</p>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
