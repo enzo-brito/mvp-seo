@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plano Estratégico — SaaS de SEO Local</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --accent: #1a56db;
+    --accent-light: #e8f0fe;
+    --accent-mid: #3b82f6;
+    --teal: #0d9488;
+    --teal-light: #f0fdf4;
+    --amber: #d97706;
+    --amber-light: #fffbeb;
+    --coral: #dc2626;
+    --coral-light: #fef2f2;
+    --purple: #7c3aed;
+    --purple-light: #f5f3ff;
+    --gray: #6b7280;
+    --bg: #f8fafc;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #0f172a;
+    --text-muted: #64748b;
+    --radius: 12px;
+    --shadow: 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+    --shadow-md: 0 4px 6px rgba(0,0,0,.05), 0 2px 4px rgba(0,0,0,.04);
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.65; font-size: 15px; }
+  
+  .cover { background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%); color: white; padding: 64px 48px 56px; text-align: center; }
+  .cover-badge { display: inline-block; background: rgba(59,130,246,.25); border: 1px solid rgba(59,130,246,.4); color: #93c5fd; padding: 6px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 24px; }
+  .cover h1 { font-size: 38px; font-weight: 700; line-height: 1.2; margin-bottom: 12px; }
+  .cover h1 span { color: #60a5fa; }
+  .cover .sub { font-size: 16px; color: #94a3b8; margin-bottom: 36px; }
+  .cover-meta { display: flex; justify-content: center; gap: 36px; flex-wrap: wrap; }
+  .cover-meta-item { text-align: center; }
+  .cover-meta-item .val { font-size: 28px; font-weight: 700; color: #60a5fa; }
+  .cover-meta-item .lbl { font-size: 12px; color: #94a3b8; margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+
+  .toc { background: var(--surface); border-bottom: 1px solid var(--border); padding: 0 48px; display: flex; gap: 0; overflow-x: auto; }
+  .toc a { display: block; padding: 14px 20px; font-size: 13px; font-weight: 500; color: var(--text-muted); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: all .15s; }
+  .toc a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+  .content { max-width: 900px; margin: 0 auto; padding: 40px 24px 80px; }
+
+  .section { margin-bottom: 52px; }
+  .section-header { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 2px solid var(--border); }
+  .section-num { background: var(--accent); color: white; width: 34px; height: 34px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .section-num.teal { background: var(--teal); }
+  .section-num.amber { background: var(--amber); }
+  .section-num.purple { background: var(--purple); }
+  .section-title { font-size: 22px; font-weight: 700; color: var(--text); }
+  .section-subtitle { font-size: 14px; color: var(--text-muted); margin-top: 3px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px 24px; margin-bottom: 16px; box-shadow: var(--shadow); }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+  .card-title .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .card p, .card li { font-size: 14px; color: var(--text-muted); line-height: 1.65; }
+  .card ul { list-style: none; padding: 0; }
+  .card ul li { padding: 5px 0 5px 18px; position: relative; }
+  .card ul li::before { content: '→'; position: absolute; left: 0; color: var(--accent); font-size: 12px; top: 7px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
+
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+  .stat-card .val { font-size: 26px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .stat-card .lbl { font-size: 12px; color: var(--text-muted); margin-top: 6px; font-weight: 500; }
+  .stat-card.teal .val { color: var(--teal); }
+  .stat-card.amber .val { color: var(--amber); }
+  .stat-card.coral .val { color: var(--coral); }
+  .stat-card.purple .val { color: var(--purple); }
+
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; letter-spacing: .04em; }
+  .badge.blue { background: var(--accent-light); color: var(--accent); }
+  .badge.teal { background: var(--teal-light); color: var(--teal); }
+  .badge.amber { background: var(--amber-light); color: var(--amber); }
+  .badge.red { background: var(--coral-light); color: var(--coral); }
+  .badge.purple { background: var(--purple-light); color: var(--purple); }
+  .badge.gray { background: #f1f5f9; color: #475569; }
+
+  .competitor-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .competitor-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .competitor-card h4 { font-size: 15px; font-weight: 700; margin-bottom: 6px; }
+  .competitor-card .price { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .competitor-card .pros, .competitor-card .cons { font-size: 12.5px; margin-top: 8px; }
+  .competitor-card .pros span, .competitor-card .cons span { font-weight: 600; }
+  .competitor-card .pros { color: #065f46; }
+  .competitor-card .cons { color: #991b1b; }
+
+  .gap-card { border-left: 4px solid var(--coral); background: var(--coral-light); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin-bottom: 12px; }
+  .gap-card h4 { font-size: 14px; font-weight: 700; color: var(--coral); margin-bottom: 6px; }
+  .gap-card p { font-size: 13.5px; color: #7f1d1d; }
+
+  .pain-card { border-left: 4px solid var(--amber); background: var(--amber-light); border-radius: 0 var(--radius) var(--radius) 0; padding: 16px 20px; margin-bottom: 12px; }
+  .pain-card h4 { font-size: 14px; font-weight: 700; color: var(--amber); margin-bottom: 6px; }
+  .pain-card p { font-size: 13.5px; color: #78350f; }
+
+  .feature-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+  .feature-card .fc-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .feature-icon { width: 38px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .feature-card h4 { font-size: 15px; font-weight: 700; }
+  .feature-card .priority { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 10px; }
+  .feature-card p { font-size: 13px; color: var(--text-muted); }
+
+  .mvp-tag { display: inline-block; background: #dcfce7; color: #166534; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; margin-right: 6px; }
+  .phase-tag { display: inline-block; background: #dbeafe; color: #1e40af; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; }
+  .avoid-tag { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 11px; font-weight: 700; padding: 2px 9px; border-radius: 10px; }
+
+  .roadmap { margin-top: 8px; }
+  .roadmap-item { display: flex; gap: 16px; margin-bottom: 20px; }
+  .roadmap-left { flex-shrink: 0; display: flex; flex-direction: column; align-items: center; }
+  .roadmap-circle { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: white; }
+  .roadmap-line { width: 2px; background: var(--border); flex: 1; margin-top: 6px; min-height: 30px; }
+  .roadmap-content { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; flex: 1; }
+  .roadmap-content h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .roadmap-content .time-badge { font-size: 11px; color: var(--text-muted); margin-bottom: 8px; }
+  .roadmap-content ul { font-size: 13px; color: var(--text-muted); list-style: none; }
+  .roadmap-content ul li { padding: 3px 0 3px 16px; position: relative; }
+  .roadmap-content ul li::before { content: '•'; position: absolute; left: 4px; color: var(--accent); }
+
+  .pricing-table { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+  .pricing-table table { width: 100%; border-collapse: collapse; }
+  .pricing-table th { background: #f8fafc; padding: 12px 16px; text-align: left; font-size: 13px; font-weight: 600; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  .pricing-table td { padding: 12px 16px; font-size: 13.5px; color: var(--text); border-bottom: 1px solid var(--border); }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table tr:hover td { background: #f8fafc; }
+
+  .insight-box { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius); padding: 18px 20px; margin: 16px 0; }
+  .insight-box .icon { font-size: 18px; margin-bottom: 8px; }
+  .insight-box p { font-size: 13.5px; color: #1e3a8a; line-height: 1.6; }
+  .insight-box strong { color: #1e40af; }
+
+  .warning-box { background: #fefce8; border: 1px solid #fde68a; border-radius: var(--radius); padding: 16px 20px; margin: 16px 0; }
+  .warning-box p { font-size: 13.5px; color: #78350f; }
+
+  .footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 32px 24px; font-size: 13px; }
+  .footer strong { color: #e2e8f0; }
+
+  .trend-item { display: flex; align-items: flex-start; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .trend-item:last-child { border-bottom: none; }
+  .trend-num { font-size: 22px; font-weight: 800; color: var(--border); width: 36px; flex-shrink: 0; }
+  .trend-item h4 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .trend-item p { font-size: 13px; color: var(--text-muted); }
+
+  @media (max-width: 600px) {
+    .cover { padding: 40px 24px; }
+    .cover h1 { font-size: 26px; }
+    .content { padding: 28px 16px 60px; }
+    .toc { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="cover-badge">Documento Estratégico — Confidencial</div>
+  <h1>Plano de Negócios: SaaS de<br><span>SEO Local</span></h1>
+  <p class="sub">Análise de mercado · Mapeamento de dores · Product Discovery · Plano de execução</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <div class="val">$9,2B</div>
+      <div class="lbl">Mercado Global 2025</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">14%</div>
+      <div class="lbl">CAGR até 2033</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">46%</div>
+      <div class="lbl">Buscas com intenção local</div>
+    </div>
+    <div class="cover-meta-item">
+      <div class="val">76%</div>
+      <div class="lbl">Visitam o negócio em 24h</div>
+    </div>
+  </div>
+</div>
+
+<nav class="toc">
+  <a href="#mercado">1. Mercado</a>
+  <a href="#competidores">2. Competidores</a>
+  <a href="#gaps">3. Gaps</a>
+  <a href="#dores">4. Dores</a>
+  <a href="#produto">5. Produto (MVP)</a>
+  <a href="#evitar">6. O que evitar</a>
+  <a href="#estrategia">7. Estratégia</a>
+  <a href="#execucao">8. Plano de Execução</a>
+</nav>
+
+<div class="content">
+
+  <!-- SEÇÃO 1: MERCADO -->
+  <section class="section" id="mercado">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div>
+        <div class="section-title">Análise de Mercado</div>
+        <div class="section-subtitle">Cenário atual, tamanho de mercado e tendências estruturais</div>
+      </div>
+    </div>
+
+    <div class="grid-4">
+      <div class="stat-card">
+        <div class="val">$9,2B</div>
+        <div class="lbl">Mercado de Local SEO Software (2025)</div>
+      </div>
+      <div class="stat-card teal">
+        <div class="val">$26B+</div>
+        <div class="lbl">Projeção até 2033 (CAGR 14%)</div>
+      </div>
+      <div class="stat-card amber">
+        <div class="val">46%</div>
+        <div class="lbl">Das buscas no Google têm intenção local</div>
+      </div>
+      <div class="stat-card coral">
+        <div class="val">72%</div>
+        <div class="lbl">Das plataformas adotarão IA até 2025</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <div class="icon">📊</div>
+      <p>O mercado global de SEO Software foi avaliado em <strong>$85,9 bilhões em 2025</strong> e deverá atingir <strong>$271 bilhões até 2034</strong> (CAGR de 13,6%). O segmento específico de <strong>Local SEO Software</strong> cresceu de $8,1B em 2024 para uma projeção de $26,3B em 2033, impulsionado pela proliferação de buscas móveis, voice search e a necessidade crescente de negócios físicos competirem no ambiente digital.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="dot" style="background:#1a56db"></span>Tendências Estruturais que Definem o Setor</div>
+      <div class="roadmap">
+        <div class="trend-item">
+          <div class="trend-num">01</div>
+          <div>
+            <h4>Explosão do Google Business Profile como hub central de descoberta</h4>
+            <p>Em 2026, o GBP evoluiu para um "hub de marketing com IA" — perfis completos recebem 70% mais visitas e aparecem 18× mais nos resultados. A gestão ativa do GBP com posts semanais, fotos geotagueadas e respostas a avaliações tornou-se sinal de ranqueamento primário.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-num">02</div>
+          <div>
+            <h4>AI Overviews e Generative Engine Optimization (GEO) como nova fronteira</h4>
+            <p>Os AI Overviews do Google aparecem em 13–20% das buscas em 2026 (vs. 6,5% em jan/2025), reduzindo CTR orgânico em 34,5% quando presentes. Negócios locais precisam otimizar para ser citados dentro de respostas de IA, não apenas para posições no Map Pack.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-num">03</div>
+          <div>
+            <h4>Crackdown contra spam no GBP (Core Update Março 2026)</h4>
+            <p>O Google suspendeu centenas de perfis por keyword stuffing em nomes de negócios, especialmente em setores como chaveiros, transportadoras e prestadores de serviço. Quedas de 30–50% em tráfego foram reportadas. Criou demanda urgente por ferramentas de auditoria ética e compliance.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-num">04</div>
+          <div>
+            <h4>Declínio de cliques orgânicos do Map Pack</h4>
+            <p>Mesmo negócios bem posicionados registraram quedas em chamadas diretas vindas do GBP. Dados de 179 perfis de 34 escritórios de advocacia nos EUA confirmam a tendência: o Map Pack entrega menos tráfego a cada ciclo do algoritmo.</p>
+          </div>
+        </div>
+        <div class="trend-item">
+          <div class="trend-num">05</div>
+          <div>
+            <h4>Automação com IA reduzindo carga operacional em 15h/mês por localização</h4>
+            <p>Plataformas com IA integrada automatizam gestão de avaliações e construção de citações. O mercado cloud-based representa 72% dos deployments e cresce aceleradamente por conta da necessidade de sincronização em tempo real com APIs de diretórios.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 2: COMPETIDORES -->
+  <section class="section" id="competidores">
+    <div class="section-header">
+      <div class="section-num teal">2</div>
+      <div>
+        <div class="section-title">Mapa de Competidores</div>
+        <div class="section-subtitle">Quem são, o que fazem bem e onde falham</div>
+      </div>
+    </div>
+
+    <div class="competitor-grid">
+      <div class="competitor-card" style="border-top: 3px solid #1a56db;">
+        <h4>BrightLocal</h4>
+        <p class="price">$39–$90/mês + taxas por campanha</p>
+        <p class="badge blue">Líder para Agências</p>
+        <div class="pros" style="margin-top:10px"><span>✓ Prós:</span> Dashboard all-in-one, relatórios white-label, rastreamento no Local Pack, Google e Bing. Confiança consolidada em 15.000+ marcas.</div>
+        <div class="cons"><span>✗ Contras:</span> Interface "clunky" e não-intuitiva; custos imprevisíveis (modelo assinatura + transação); ranking semanal (não diário); atrasos de 2 meses em citações; dados de ranking imprecisos.</div>
+      </div>
+      <div class="competitor-card" style="border-top: 3px solid #0d9488;">
+        <h4>Whitespark</h4>
+        <p class="price">$14–$200/mês por ferramenta (à la carte)</p>
+        <p class="badge teal">Precision Tool</p>
+        <div class="pros" style="margin-top:10px"><span>✓ Prós:</span> Rastreamento diário de ranking, melhor representação visual de dados, segmentação entre Local Pack / Local Finder / Orgânico. Suporte excepcional com engajamento pessoal do fundador.</div>
+        <div class="cons"><span>✗ Contras:</span> Ferramentas não bundled — custo explode quando precisa de múltiplas. Sem white-label nativo. Não é all-in-one. Focado em manual, não automação.</div>
+      </div>
+      <div class="competitor-card" style="border-top: 3px solid #7c3aed;">
+        <h4>Yext</h4>
+        <p class="price">A partir de $499/ano por localização</p>
+        <p class="badge purple">Enterprise</p>
+        <div class="pros" style="margin-top:10px"><span>✓ Prós:</span> Sincronização em tempo real em 200+ plataformas, analytics robusto, ideal para multi-localizações em escala enterprise. Atualizações instantâneas.</div>
+        <div class="cons"><span>✗ Contras:</span> Modelo "aluguel" — ao cancelar, os listings regridem. Preço inacessível para PMEs. Suporte impessoal. Pouca flexibilidade para pequenos negócios.</div>
+      </div>
+      <div class="competitor-card" style="border-top: 3px solid #d97706;">
+        <h4>Moz Local</h4>
+        <p class="price">A partir de $16/mês (billing anual)</p>
+        <p class="badge amber">Agregador</p>
+        <div class="pros" style="margin-top:10px"><span>✓ Prós:</span> Distribuição automatizada via agregadores de dados, monitoramento de avaliações, GeoRank tracking. Custo acessível.</div>
+        <div class="cons"><span>✗ Contras:</span> Funciona como data-sync, não construção real. Relatórios superficiais. Não resolve problemas complexos de NAP. Pouca profundidade analítica.</div>
+      </div>
+      <div class="competitor-card" style="border-top: 3px solid #dc2626;">
+        <h4>Semrush Local</h4>
+        <p class="price">Add-on ao Semrush principal</p>
+        <p class="badge red">Suite Geral</p>
+        <div class="pros" style="margin-top:10px"><span>✓ Prós:</span> Integração com suíte de SEO completa. Map Rank Tracker com heatmap. AI Overview tracking. Boa para quem já usa Semrush.</div>
+        <div class="cons"><span>✗ Contras:</span> Caro quando somado ao plano base. Não é a especialidade central — ferramenta de local parece adicionada depois. Sobrepeso para quem só quer local SEO.</div>
+      </div>
+      <div class="competitor-card" style="border-top: 3px solid #6b7280;">
+        <h4>Local Falcon / Local Viking</h4>
+        <p class="price">$24–$200/mês (por localização)</p>
+        <p class="badge gray">GeoGrid Specialist</p>
+        <div class="pros" style="margin-top:10px"><span>✓ Prós:</span> Popularizaram a visualização GeoGrid. Ótimos para visualizar visibilidade geográfica no mapa. Interface visual.</div>
+        <div class="cons"><span>✗ Contras:</span> Ferramentas de rastreamento puro — não resolvem o problema, apenas documentam. Não automatizam correções. Foco estreito.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 3: GAPS -->
+  <section class="section" id="gaps">
+    <div class="section-header">
+      <div class="section-num amber">3</div>
+      <div>
+        <div class="section-title">Gaps e Oportunidades do Mercado</div>
+        <div class="section-subtitle">Falhas críticas que nenhum player resolve completamente</div>
+      </div>
+    </div>
+
+    <div class="insight-box">
+      <p><strong>O "sujo segredo" do mercado:</strong> A maioria das ferramentas documenta problemas com beleza — relatórios coloridos e dashboards impressionantes — mas não os resolve. Uma plataforma que combine diagnóstico COM execução automatizada e orientada a resultados reais (não métricas de vaidade) tem espaço privilegiado no mercado.</p>
+    </div>
+
+    <div class="gap-card">
+      <h4>Gap #1 — Nenhum player combina diagnóstico + execução em um único fluxo</h4>
+      <p>BrightLocal diagnostica mas executa manualmente (e com atraso de semanas). Whitespark diagnostica bem mas é desconexo. Local Falcon só visualiza. O mercado pede uma plataforma que identifique o problema E o corrija automaticamente (ou guie o usuário passo a passo até a correção real).</p>
+    </div>
+
+    <div class="gap-card">
+      <h4>Gap #2 — Previsibilidade de custo inexistente para agências</h4>
+      <p>O modelo "assinatura + transação" do BrightLocal torna o custo mensal imprevisível. Para uma agência com 50 clientes, a fatura varia 300% dependendo de quantos updates foram feitos. Uma plataforma com preço plano por localização ou por agência tem proposta de valor imediata e clara.</p>
+    </div>
+
+    <div class="gap-card">
+      <h4>Gap #3 — Atualização de dados semanal num mundo que muda diariamente</h4>
+      <p>O algoritmo local do Google muda diariamente. BrightLocal atualiza rankings semanalmente. Decisões tomadas com dados velhos de 7 dias em um mercado volátil levam a estratégias erradas. O padrão deve ser rastreamento diário — já o diferencial para todos os planos, não só premium.</p>
+    </div>
+
+    <div class="gap-card">
+      <h4>Gap #4 — Zero visibilidade sobre impacto de AI Overviews no tráfego local</h4>
+      <p>Nenhuma plataforma oferece rastreamento unificado de: (a) posição no Map Pack, (b) citações em AI Overviews, (c) impacto em clicks e chamadas reais. É necessário cruzar 3+ ferramentas. Quem resolver isso em uma tela única captura uma necessidade urgente de 2026.</p>
+    </div>
+
+    <div class="gap-card">
+      <h4>Gap #5 — Suporte a idiomas e diretórios locais não-anglófonos é mínimo</h4>
+      <p>As ferramentas dominantes foram construídas para o mercado americano. Diretórios brasileiros (Yelp BR, Google Maps local, Apontador, Foursquare, Facebook Local), espanhóis, portugueses e de outros mercados emergentes são mal cobertos. Mercado LATAM quase inteiramente desservido.</p>
+    </div>
+
+    <div class="gap-card">
+      <h4>Gap #6 — Ausência de contexto competitivo hiperlocal com dados acionáveis</h4>
+      <p>Ver que um concorrente tem mais reviews não é suficiente. O mercado precisa de: "Seu concorrente tem 47 avaliações nos últimos 30 dias vs. suas 3. Sua taxa de resposta a reviews é 12% vs. a dele de 89%. Aqui está um plano de ação com 3 tarefas para esta semana." Nenhuma ferramenta entrega isso.</p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 4: DORES -->
+  <section class="section" id="dores">
+    <div class="section-header">
+      <div class="section-num purple">4</div>
+      <div>
+        <div class="section-title">Mapeamento de Dores (Pain Points)</div>
+        <div class="section-subtitle">Problemas reais de PMEs e agências que gerenciam SEO local</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <p style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">DOR PARA PMÉS</p>
+        <div class="pain-card">
+          <h4>🔒 GBP suspenso sem aviso e sem caminho claro de recuperação</h4>
+          <p>Com o crackdown de março/2026, pequenos negócios acordam com perfil suspenso e perda de 30–50% do tráfego. O processo de recuperação é opaco, demorado e sem suporte especializado. Uma ferramenta que monitore sinais de risco preventivamente e guie a recuperação resolve uma dor aguda e imediata.</p>
+        </div>
+        <div class="pain-card">
+          <h4>📍 Inconsistência de NAP em dezenas de diretórios</h4>
+          <p>Uma mudança de endereço ou telefone se propaga por meses ou nunca. O business owner não sabe quantos diretórios têm dados errados, nem quais impactam mais o ranking. Essa inconsistência de NAP é citada como um dos 3 principais fatores de perda de posição local.</p>
+        </div>
+        <div class="pain-card">
+          <h4>⭐ Volume de reviews caindo sem saber como reverter</h4>
+          <p>Reviews com recência são fator de ranqueamento crítico. Negócios com 3 reviews de 2021 perdem para concorrentes com 30 reviews de 2025 — mesmo com site melhor. PMEs não sabem como sistematizar a geração de novas avaliações sem parecer forçado ou violarem políticas do Google.</p>
+        </div>
+        <div class="pain-card">
+          <h4>📊 Não conseguem saber se o SEO está funcionando</h4>
+          <p>"Estou pagando uma agência e não sei se está adiantando" é a frase mais comum. Sem dados de ranking atualizados, sem conexão entre posição no mapa e ligações recebidas, o investimento em SEO parece um ato de fé. A falta de rastreabilidade gera churn nas agências.</p>
+        </div>
+      </div>
+      <div>
+        <p style="font-size:13px;font-weight:700;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em;">DOR PARA AGÊNCIAS</p>
+        <div class="pain-card">
+          <h4>💸 Custos imprevisíveis com ferramentas fragmentadas</h4>
+          <p>Uma agência com 30 clientes gasta: BrightLocal ($90/mês) + custos por citação ($2–3/site) + Whitespark ($33–149/mês) + Local Falcon ($24+) + Semrush ($199+). A conta passa de $1.000/mês facilmente e escala de forma não-linear com novos clientes. Margem corrói rapidamente.</p>
+        </div>
+        <div class="pain-card">
+          <h4>⏱ Horas perdidas em tarefas manuais não escaláveis</h4>
+          <p>Agências gastam 8–15h/mês por cliente em updates manuais de diretórios, respostas a reviews, criação de posts no GBP e compilação de relatórios. Com 20+ clientes, isso consome a equipe inteira. Ferramentas de automação que realmente executam (não só rastreiam) são urgentes.</p>
+        </div>
+        <div class="pain-card">
+          <h4>📑 Relatórios bonitos que não provam ROI</h4>
+          <p>Clientes cancelam contratos porque "o ranking subiu mas não vieram mais clientes". A agência precisa conectar posição no mapa → impressões → chamadas → visitas → receita. Ferramentas que mostram só rankings não ajudam a justificar o contrato. A prova de ROI em linguagem de negócio é escassa.</p>
+        </div>
+        <div class="pain-card">
+          <h4>🌎 Escalar para multi-localização é um pesadelo operacional</h4>
+          <p>Gerenciar 50 localizações de uma rede de franquias em diferentes cidades/estados exige criar campanhas individuais no BrightLocal, duplicar configurações manualmente, e gerar relatórios separados. Não existe visão consolidada acionável. Plataformas multi-location nativas como Yext são proibitivas para agências médias.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 5: PRODUTO MVP -->
+  <section class="section" id="produto">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div>
+        <div class="section-title">Escopo do Produto — MVP</div>
+        <div class="section-subtitle">Core features que entregam valor imediato e inquestionável</div>
+      </div>
+    </div>
+
+    <div class="warning-box">
+      <p><strong>Princípio central do produto:</strong> Cada funcionalidade deve responder "O que muda na vida do usuário depois de usar isso?" Se a resposta for apenas "ele vê um dado", não entra no MVP. Se a resposta for "ele toma uma ação concreta que melhora seu ranqueamento", entra.</p>
+    </div>
+
+    <div class="grid-2" style="margin-top:16px">
+
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="feature-icon" style="background:#eff6ff;">📍</div>
+          <div>
+            <h4>GBP Health Monitor + Action Engine</h4>
+            <span class="mvp-tag">MVP Core</span>
+          </div>
+        </div>
+        <p>Monitoramento diário do Google Business Profile com alertas proativos (suspeita de suspensão, mudanças não autorizadas por terceiros, queda em impressões). Não apenas monitora — sugere ações corretivas específicas e prioriza por impacto estimado no ranking.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="feature-icon" style="background:#f0fdf4;">🗺️</div>
+          <div>
+            <h4>GeoGrid Rank Tracker Diário</h4>
+            <span class="mvp-tag">MVP Core</span>
+          </div>
+        </div>
+        <p>Rastreamento geolocalizado de rankings no Map Pack com granularidade de bairro/CEP, atualização diária (não semanal), e visualização de evolução ao longo do tempo. Diferencial: conectar queda/subida de posição com eventos específicos (post publicado, review respondido, etc.).</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="feature-icon" style="background:#fef3c7;">📋</div>
+          <div>
+            <h4>NAP Consistency Auditor</h4>
+            <span class="mvp-tag">MVP Core</span>
+          </div>
+        </div>
+        <p>Varredura automática em 100+ diretórios relevantes (priorizando os de maior impacto no setor do negócio). Score de consistência com lista priorizada de inconsistências a corrigir. Não apenas aponta — fornece o dado correto para correção e rastreia o status de cada fix.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="feature-icon" style="background:#fdf2f8;">⭐</div>
+          <div>
+            <h4>Review Velocity Manager</h4>
+            <span class="mvp-tag">MVP Core</span>
+          </div>
+        </div>
+        <p>Painel de gestão de avaliações com: score de saúde de reviews (volume, recência, velocidade, taxa de resposta), templates de solicitação de avaliação, alertas de review negativo com sugestão de resposta e monitoramento de velocidade vs. concorrentes diretos.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="feature-icon" style="background:#f5f3ff;">🏆</div>
+          <div>
+            <h4>Competitor Intelligence Local</h4>
+            <span class="mvp-tag">MVP Core</span>
+          </div>
+        </div>
+        <p>Para cada keyword-alvo, mostra os top 5 concorrentes no Map Pack com: número de reviews recentes, frequência de posts no GBP, completude do perfil, categorias utilizadas. Output: "3 ações específicas esta semana para superar o concorrente #1 para esta keyword".</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="fc-header">
+          <div class="feature-icon" style="background:#fff1f2;">📈</div>
+          <div>
+            <h4>Business Impact Report (ROI em linguagem de negócio)</h4>
+            <span class="mvp-tag">MVP Core</span>
+          </div>
+        </div>
+        <p>Relatório white-label que não mostra "rankings" — mostra: impressões geradas, chamadas estimadas, cliques para site/rotas e comparação mês a mês em linguagem executiva. Para agências: um relatório por cliente gerado automaticamente toda semana, sem trabalho manual.</p>
+      </div>
+
+    </div>
+
+    <div class="card" style="margin-top:8px">
+      <div class="card-title"><span class="dot" style="background:#7c3aed"></span>Funcionalidades de Segunda Fase (pós-validação do MVP)</div>
+      <div class="grid-2" style="margin-top:8px">
+        <ul>
+          <li>AI Overview Visibility Tracker — monitorar menções da marca em respostas de IA</li>
+          <li>GBP Post Scheduler com sugestão de conteúdo baseada em tendências</li>
+          <li>Schema Markup Generator para páginas locais</li>
+          <li>Multi-location Dashboard para agências com visão consolidada</li>
+        </ul>
+        <ul>
+          <li>Local Link Building Opportunities (backlinks hiperlocais)</li>
+          <li>Citation Building Automation integrada na plataforma</li>
+          <li>Voice Search Optimization suggestions</li>
+          <li>CRM integration (webhook para Pipedrive, HubSpot, etc.)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 6: O QUE EVITAR -->
+  <section class="section" id="evitar">
+    <div class="section-header">
+      <div class="section-num teal">6</div>
+      <div>
+        <div class="section-title">O que NÃO Construir no Início</div>
+        <div class="section-subtitle">Foco é tudo — estes itens matam MVPs prematuramente</div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-title"><span class="avoid-tag">EVITAR</span> Ferramenta de keyword research genérica</div>
+        <p style="font-size:14px;color:var(--text-muted);">SEMrush, Ahrefs e Moz dominam com décadas de vantagem em base de dados. Construir isso é um money-pit de desenvolvimento que não entrega valor diferenciado para SEO local.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="avoid-tag">EVITAR</span> Módulo de backlink analysis</div>
+        <p style="font-size:14px;color:var(--text-muted);">Backlinks off-page têm impacto local, mas construir um crawler de backlinks competitivo exige infraestrutura de anos. Delegue isso para integrações com Ahrefs/Moz APIs no futuro.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="avoid-tag">EVITAR</span> Módulo de SEO técnico (Core Web Vitals, crawl)</div>
+        <p style="font-size:14px;color:var(--text-muted);">Screaming Frog, Sitebulb e Google Search Console já resolvem isso. Construir um crawler é caro, lento para maturar e distante do foco em local SEO.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="avoid-tag">EVITAR</span> App mobile "full" no MVP</div>
+        <p style="font-size:14px;color:var(--text-muted);">Gestor de agência não vive no celular para decisões de SEO. Invista toda a energia em uma web app excelente antes de duplicar esforço em mobile. Alertas via e-mail/SMS são suficientes inicialmente.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="avoid-tag">EVITAR</span> Suporte a 200+ diretórios no dia 1</div>
+        <p style="font-size:14px;color:var(--text-muted);">Mire nos 15–20 diretórios que movem a agulha no ranking (Google, Bing, Apple Maps, Yelp, Facebook, etc.). Expandir depois é simples; construir integrações frágeis com 200+ diretórios no MVP é armadilha de bugs.</p>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="avoid-tag">EVITAR</span> Dashboard de "métricas de vaidade"</div>
+        <p style="font-size:14px;color:var(--text-muted);">Não mostre scores arbitrários de "saúde de SEO" de 0–100 sem metodologia clara. Não mostre impressões sem correlação com ação. Se o número não leva a uma decisão, não exiba.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 7: ESTRATÉGIA E EXPECTATIVAS -->
+  <section class="section" id="estrategia">
+    <div class="section-header">
+      <div class="section-num amber">7</div>
+      <div>
+        <div class="section-title">Expectativas Estratégicas e Modelo de Negócio</div>
+        <div class="section-subtitle">Projeções realistas de adoção, monetização e rentabilidade</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-title"><span class="dot" style="background:#d97706"></span>Modelo de Precificação Recomendado</div>
+      <div class="pricing-table" style="margin-top:12px">
+        <table>
+          <thead>
+            <tr>
+              <th>Plano</th>
+              <th>Preço</th>
+              <th>Público</th>
+              <th>Localizações</th>
+              <th>Diferencial</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Starter</strong></td>
+              <td>$49/mês</td>
+              <td>PME Solo</td>
+              <td>1</td>
+              <td>GBP Monitor + Rank Tracker diário</td>
+            </tr>
+            <tr>
+              <td><strong>Pro</strong></td>
+              <td>$99/mês</td>
+              <td>PME com 2–5 localizações</td>
+              <td>5</td>
+              <td>+ NAP Auditor + Review Manager + Relatórios</td>
+            </tr>
+            <tr>
+              <td><strong>Agency</strong></td>
+              <td>$249/mês</td>
+              <td>Agências até 25 clientes</td>
+              <td>25</td>
+              <td>+ White-label + Competitor Intel + Bulk tools</td>
+            </tr>
+            <tr>
+              <td><strong>Agency Pro</strong></td>
+              <td>$499/mês</td>
+              <td>Agências 25–100 clientes</td>
+              <td>100</td>
+              <td>+ API Access + Account Manager + Custom reports</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#1a56db"></span>Curto Prazo (0–12 meses)</div>
+        <ul>
+          <li>Meta: 150–300 clientes pagantes após 6 meses de lançamento</li>
+          <li>MRR alvo ao fim do ano 1: $25K–$60K</li>
+          <li>Churn esperado: 8–12%/mês até product-market fit</li>
+          <li>CAC via content + PLG: $80–$150 por cliente</li>
+          <li>Foco em agências como canal de crescimento (B2B2B)</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#0d9488"></span>Médio Prazo (12–30 meses)</div>
+        <ul>
+          <li>Meta: 1.000–3.000 clientes ativos</li>
+          <li>MRR alvo: $180K–$500K</li>
+          <li>Churn estabilizando em 3–5% após product-market fit</li>
+          <li>Expansão para mercados LATAM (Brasil, México, Colômbia)</li>
+          <li>Possível captação de seed/série A a partir de $200K MRR</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title"><span class="dot" style="background:#7c3aed"></span>Métricas-Chave para Rastrear</div>
+        <ul>
+          <li>MRR e crescimento MoM</li>
+          <li>Net Revenue Retention (NRR) — target &gt;105%</li>
+          <li>Tempo para 1ª ação valiosa (Time to Value) — target &lt;72h</li>
+          <li>DAU/MAU ratio — target &gt;40%</li>
+          <li>LTV:CAC ratio — target &gt;3:1 no mês 18</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="insight-box" style="margin-top:16px">
+      <div class="icon">💡</div>
+      <p><strong>Estratégia de distribuição principal: Agency-Led Growth.</strong> Cada agência que adota a plataforma traz N clientes consigo (efeito multiplicador). Uma agência com 20 clientes no plano Agency é equivalente a 20 clientes individuais — com menor CAC e maior estabilidade de receita. Crie um programa de parceiros com revenue sharing de 20–30% para agências que referenciarem PMEs diretamente.</p>
+    </div>
+  </section>
+
+  <!-- SEÇÃO 8: PLANO DE EXECUÇÃO -->
+  <section class="section" id="execucao">
+    <div class="section-header">
+      <div class="section-num purple">8</div>
+      <div>
+        <div class="section-title">Plano de Execução — Passo a Passo</div>
+        <div class="section-subtitle">Da validação ao lançamento e primeiros clientes pagantes</div>
+      </div>
+    </div>
+
+    <div class="roadmap">
+
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-circle" style="background:#1a56db">1</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="time-badge">📅 Semanas 1–3</div>
+          <h4>Fase de Descoberta e Validação de Problema</h4>
+          <ul>
+            <li>Entrevistar 25–40 agências de SEO local e 20 PMEs com múltiplas localizações (mínimo 1h cada)</li>
+            <li>Mapear o "mapa de dores" com frequência e intensidade de cada problema</li>
+            <li>Identificar a dor #1 que as pessoas pagariam $50/mês agora para resolver</li>
+            <li>Documentar os fluxos de trabalho atuais: quais ferramentas usam, quanto pagam, onde perdem mais tempo</li>
+            <li>Validar se os gaps identificados neste documento existem na prática (invalidar suposições)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-circle" style="background:#0d9488">2</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="time-badge">📅 Semanas 4–6</div>
+          <h4>Escolha do "Wedge" — Funcionalidade de Entrada no Mercado</h4>
+          <ul>
+            <li>Selecionar 1 (uma) funcionalidade que resolve a dor mais crítica validada nas entrevistas</li>
+            <li>Candidato forte: GBP Health Monitor com alertas de risco — problema urgente e sem solução adequada hoje</li>
+            <li>Construir landing page descrevendo a solução e coletando e-mails (meta: 300 leads em 3 semanas)</li>
+            <li>Criar conteúdo educativo: "Como proteger seu GBP do crackdown de 2026" — SEO de longo prazo + demanda imediata</li>
+            <li>Definir stack tecnológica: Next.js/React frontend, Node.js backend, PostgreSQL, integração com Google My Business API</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-circle" style="background:#d97706">3</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="time-badge">📅 Semanas 7–16</div>
+          <h4>Construção do MVP — Sprint Focado nas 3 Core Features</h4>
+          <ul>
+            <li>Sprint 1 (sem. 7–10): GBP Health Monitor + alertas por e-mail + onboarding em &lt;5 min</li>
+            <li>Sprint 2 (sem. 11–13): GeoGrid Rank Tracker com atualização diária</li>
+            <li>Sprint 3 (sem. 14–16): NAP Auditor com score de consistência e lista de fixes priorizados</li>
+            <li>Ao longo de tudo: testar com 5–10 usuários beta semanalmente, iterar rápido</li>
+            <li>Meta de qualidade: "Time to First Value" &lt; 10 minutos após cadastro</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-circle" style="background:#7c3aed">4</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="time-badge">📅 Semanas 17–20</div>
+          <h4>Lançamento Beta Fechado — 30 Agências Piloto</h4>
+          <ul>
+            <li>Recrutar 30 agências da lista de leads coletados — dar acesso gratuito por 60 dias</li>
+            <li>Check-in semanal com cada agência (30 min): o que funciona, o que falta, o que confunde</li>
+            <li>Implementar feedback crítico em tempo real (semanas de sprint curtas)</li>
+            <li>Coletar 3 estudos de caso com dados reais: "Agência X saiu de posição #8 para #2 em 45 dias"</li>
+            <li>Validar disposição a pagar: fazer a conversão para plano pago no fim do beta</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-circle" style="background:#dc2626">5</div>
+          <div class="roadmap-line"></div>
+        </div>
+        <div class="roadmap-content">
+          <div class="time-badge">📅 Semanas 21–26</div>
+          <h4>Lançamento Público + Primeira Tração Paga</h4>
+          <ul>
+            <li>Product Hunt launch com apoio da comunidade de beta users</li>
+            <li>Publicar os estudos de caso do beta como SEO content e LinkedIn posts</li>
+            <li>Programa de parceiros de agências: 30% de comissão recorrente por indicação</li>
+            <li>Meta: 50 clientes pagantes nas primeiras 6 semanas pós-lançamento</li>
+            <li>Iniciar outbound focado: 10 agências/semana abordadas com pitch personalizado</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="roadmap-item">
+        <div class="roadmap-left">
+          <div class="roadmap-circle" style="background:#6b7280">6</div>
+        </div>
+        <div class="roadmap-content">
+          <div class="time-badge">📅 Mês 7 em diante</div>
+          <h4>Iteração Contínua para Product-Market Fit</h4>
+          <ul>
+            <li>Adicionar Review Velocity Manager e Competitor Intelligence nas sprints seguintes</li>
+            <li>Monitorar NPS mensalmente — target &gt;40</li>
+            <li>Analisar features mais usadas: eliminar o que ninguém usa, aprofundar o que retém</li>
+            <li>Expandir integrações: Zapier, Make, webhooks para CRMs populares</li>
+            <li>Avaliar expansão para LATAM com localização de diretórios regionais</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="insight-box" style="margin-top:24px">
+      <div class="icon">🎯</div>
+      <p><strong>Princípio de ouro da execução:</strong> Não construa features, resolva dores. Cada sprint começa com: "Qual dor específica de qual tipo de usuário isto resolve?" Se a resposta for vaga, o sprint está errado. O risco #1 em produtos de SEO é construir uma ferramenta de métricas bonitas que ninguém usa no dia a dia porque não muda nada na prática do negócio.</p>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  <p><strong>Plano Estratégico — SaaS de SEO Local</strong></p>
+  <p style="margin-top:8px">Junho 2026 · Análise baseada em dados de mercado, pesquisas de competidores e tendências de 2025–2026.</p>
+</div>
+
+</body>
+</html>
